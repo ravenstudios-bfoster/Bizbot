@@ -1,0 +1,23 @@
+{
+  "name": "bizbot",
+  "version": "1.0.0",
+  "description": "Cloud-based AI business assistant for small business owners — a Claude Code-inspired terminal UI for real estate agents and more",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/"
+  },
+  "keywords": ["ai", "business", "real-estate", "claude", "terminal"],
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "express": "^4.21.0",
+    "express-session": "^1.18.0",
+    "bcryptjs": "^2.4.3",
+    "uuid": "^10.0.0",
+    "dotenv": "^16.4.0",
+    "marked": "^15.0.0",
+    "express-rate-limit": "^7.4.0"
+  }
+}
