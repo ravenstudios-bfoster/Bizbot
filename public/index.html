@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BizBot — AI Business Terminal</title>
+  <link rel="stylesheet" href="/css/terminal.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏢</text></svg>">
+</head>
+<body>
+  <!-- Auth Screen -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-container">
+      <div class="auth-logo">
+        <pre class="logo-ascii">
+ ____  _     ____        _
+| __ )(_)___| __ )  ___ | |_
+|  _ \| |_  /  _ \ / _ \| __|
+| |_) | |/ /| |_) | (_) | |_
+|____/|_/___|____/ \___/ \__|
+        </pre>
+        <p class="auth-tagline">Cloud AI Terminal for Small Business</p>
+      </div>
+      <div class="auth-form">
+        <div id="auth-tabs" class="auth-tabs">
+          <button class="auth-tab active" data-tab="demo">Quick Demo</button>
+          <button class="auth-tab" data-tab="login">Login</button>
+          <button class="auth-tab" data-tab="register">Register</button>
+        </div>
+
+        <div id="tab-demo" class="tab-content active">
+          <p>Try BizBot instantly — no account needed.</p>
+          <button id="btn-demo" class="btn-primary">Launch Demo Terminal</button>
+        </div>
+
+        <div id="tab-login" class="tab-content">
+          <input type="email" id="login-email" placeholder="Email" autocomplete="email">
+          <input type="password" id="login-password" placeholder="Password" autocomplete="current-password">
+          <button id="btn-login" class="btn-primary">Log In</button>
+        </div>
+
+        <div id="tab-register" class="tab-content">
+          <input type="email" id="reg-email" placeholder="Email" autocomplete="email">
+          <input type="password" id="reg-password" placeholder="Password (8+ chars)" autocomplete="new-password">
+          <input type="text" id="reg-business" placeholder="Business Name">
+          <select id="reg-type">
+            <option value="real-estate">Real Estate</option>
+            <option value="insurance">Insurance</option>
+            <option value="mortgage">Mortgage</option>
+            <option value="property-management">Property Management</option>
+            <option value="other">Other</option>
+          </select>
+          <button id="btn-register" class="btn-primary">Create Account</button>
+        </div>
+
+        <div id="auth-error" class="auth-error" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terminal Screen -->
+  <div id="terminal-screen" class="terminal-screen" hidden>
+    <div class="terminal-header">
+      <div class="terminal-title">
+        <span class="terminal-dot red"></span>
+        <span class="terminal-dot yellow"></span>
+        <span class="terminal-dot green"></span>
+        <span class="header-text">BizBot Cloud Terminal</span>
+      </div>
+      <div class="terminal-actions">
+        <span id="token-counter" class="token-counter" title="Tokens used this session">0 tokens</span>
+        <button id="btn-clear" class="header-btn" title="Clear conversation">clear</button>
+        <button id="btn-logout" class="header-btn" title="Log out">logout</button>
+      </div>
+    </div>
+
+    <div id="terminal-output" class="terminal-output"></div>
+
+    <div class="terminal-input-area">
+      <span class="prompt-symbol">❯</span>
+      <textarea id="terminal-input" class="terminal-input" placeholder="Type a message or /help for commands..." rows="1" autofocus></textarea>
+      <button id="btn-send" class="btn-send" title="Send">↵</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="/js/terminal.js"></script>
+</body>
+</html>
