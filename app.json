@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "What's for Dinner",
+    "slug": "whats-for-dinner",
+    "scheme": "wfd",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.example.whatsfordinner",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "We use your location to find restaurants near you."
+      }
+    },
+    "android": {
+      "package": "com.example.whatsfordinner",
+      "permissions": ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION"]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "We use your location to find restaurants near you."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
